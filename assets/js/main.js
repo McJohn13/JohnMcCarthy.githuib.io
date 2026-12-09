@@ -183,3 +183,37 @@
 			});
 
 })(jQuery);
+/* Lightbox for gallery images: opens an overlay instead of moving the
+   image itself, so the gallery doesn't reflow. */
+(function () {
+	var overlay = null;
+
+	function close() {
+		if (!overlay) return;
+		var o = overlay;
+		overlay = null;
+		o.classList.remove('open');
+		setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 150);
+	}
+
+	document.addEventListener('click', function (e) {
+		var img = e.target.closest && e.target.closest('.container.gallery img');
+		if (!img) return;
+		e.preventDefault(); // stop the old checkbox toggle
+		close();
+		overlay = document.createElement('div');
+		overlay.className = 'lightbox';
+		var big = document.createElement('img');
+		big.src = img.currentSrc || img.src;
+		overlay.appendChild(big);
+		document.body.appendChild(overlay);
+		requestAnimationFrame(function () { overlay.classList.add('open'); });
+	});
+
+	document.addEventListener('click', function (e) {
+		if (overlay && overlay.contains(e.target)) close();
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') close();
+	});
+})();
