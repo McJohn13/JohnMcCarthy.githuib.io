@@ -197,20 +197,32 @@
 	}
 
 	document.addEventListener('click', function (e) {
-		var img = e.target.closest && e.target.closest('.container.gallery img');
-		if (!img) return;
+		var media = e.target.closest && e.target.closest('.container.gallery img, .container.gallery video');
+		if (!media) return;
 		e.preventDefault(); // stop the old checkbox toggle
 		close();
 		overlay = document.createElement('div');
 		overlay.className = 'lightbox';
-		var big = document.createElement('img');
-		big.src = img.currentSrc || img.src;
+		var big;
+		if (media.tagName === 'VIDEO') {
+			big = document.createElement('video');
+			big.src = media.currentSrc || media.src;
+			big.controls = true;
+			big.autoplay = true;
+			big.loop = media.loop;
+			big.muted = media.muted;
+			big.playsInline = true;
+		} else {
+			big = document.createElement('img');
+			big.src = media.currentSrc || media.src;
+		}
 		overlay.appendChild(big);
 		document.body.appendChild(overlay);
 		requestAnimationFrame(function () { overlay.classList.add('open'); });
 	});
 
 	document.addEventListener('click', function (e) {
+		if (e.target.tagName === 'VIDEO' && overlay && overlay.contains(e.target)) return; // keep open when using video controls
 		if (overlay && overlay.contains(e.target)) close();
 	});
 	document.addEventListener('keydown', function (e) {

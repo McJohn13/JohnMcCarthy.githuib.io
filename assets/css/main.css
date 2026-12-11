@@ -3352,7 +3352,8 @@ input, select, textarea {
 		cursor: zoom-in;
 	}
 
-	.container.gallery .expand-container img {
+	.container.gallery .expand-container img,
+	.container.gallery .expand-container video {
 		display: block;
 		height: 250px;
 		width: auto;
@@ -3376,7 +3377,8 @@ input, select, textarea {
 		gap: 12px;
 	}
 
-		.container.gallery .expand-container img {
+		.container.gallery .expand-container img,
+		.container.gallery .expand-container video {
 			height: 200px;
 		}
 }
@@ -3400,7 +3402,8 @@ input, select, textarea {
 		opacity: 1;
 	}
 
-	.lightbox img {
+	.lightbox img,
+	.lightbox video {
 		max-width: 100%;
 		max-height: 100%;
 		object-fit: contain;
@@ -3420,5 +3423,124 @@ input, select, textarea {
 @media screen and (max-width: 736px) {
 	.container.gallery .expand-container input[type="checkbox"]:checked ~ img {
 		height: 200px;
+	}
+}
+
+
+/* ---------- Video (WebM / MP4) support ---------- */
+
+/* Same look as images in .image wrappers */
+.image video {
+	border-radius: 4px;
+	display: block;
+	object-fit: cover;
+}
+
+.image.main video {
+	width: 100%;
+	height: auto;
+}
+
+/* Tile thumbnails: use a muted looping <video> instead of a GIF */
+.tiles article > .image video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2; /* match the other tile images */
+	object-fit: cover;
+}
+
+/* Gallery rows (project pages) */
+.container.gallery video {
+	display: inline-block;
+	height: 250px;
+	width: auto;
+	max-width: 100%;
+	margin: 0 20px 20px 0;
+	border-radius: 4px;
+	object-fit: contain;
+}
+
+@media screen and (max-width: 736px) {
+	.container.gallery video {
+		height: 200px;
+	}
+}
+
+
+/* ===== Post banner (full-width hero image that fades into the page) ===== */
+
+.post-banner {
+	position: relative;
+	width: 100%;
+	height: clamp(260px, 58vh, 620px);
+	overflow: hidden;
+	background: #3a3a3a;
+}
+
+.post-banner img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+/* Darkened top (for header legibility) + fade to the page background at the bottom */
+.post-banner::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background: linear-gradient(
+		to bottom,
+		rgba(0, 0, 0, 0.55) 0%,
+		rgba(0, 0, 0, 0.20) 28%,
+		rgba(58, 58, 58, 0) 50%,
+		rgba(58, 58, 58, 0.7) 80%,
+		#3a3a3a 100%
+	);
+}
+
+/* Site header: centered and sitting on top of the banner */
+body.has-banner #header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	padding: 2.25em 0 0 0;
+	text-align: center;
+}
+
+body.has-banner #header .logo {
+	margin: 0;
+	color: #ffffff;
+	font-size: 1.25em;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7), 0 0 18px rgba(0, 0, 0, 0.6);
+}
+
+body.has-banner #header .logo:hover {
+	color: #ffffff;
+}
+
+/* Pull the project title up into the faded part of the banner */
+body.has-banner #main > .inner > h1 {
+	position: relative;
+	z-index: 2;
+	margin-top: -1.25em;
+}
+
+@media screen and (max-width: 736px) {
+	.post-banner {
+		height: clamp(200px, 40vh, 360px);
+	}
+
+	body.has-banner #header {
+		padding-top: 1.5em;
+	}
+
+	body.has-banner #header .logo {
+		font-size: 1em;
 	}
 }
